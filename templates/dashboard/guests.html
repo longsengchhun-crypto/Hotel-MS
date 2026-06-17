@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Guests | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Guest management{% endblock %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <form class="dashboard-filter" method="get">
+        <input class="form-control" name="q" value="{{ filters.q }}" placeholder="Search guest name, email, phone">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Nationality</th><th>Bookings</th><th>Notes</th></tr></thead>
+            <tbody>
+                {% for guest in guests %}
+                    <tr>
+                        <td>{{ guest.display_name }}</td>
+                        <td>{{ guest.user.email }}</td>
+                        <td>{{ guest.phone }}</td>
+                        <td>{{ guest.nationality|default:"Not specified" }}</td>
+                        <td>{{ guest.user.bookings.count }}</td>
+                        <td>{{ guest.internal_notes|default:"" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No guests found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

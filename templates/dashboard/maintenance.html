@@ -1,0 +1,50 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Maintenance | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Maintenance{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-two">
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Open and resolved items</h2></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Room</th><th>Issue</th><th>Status</th><th>Reported</th><th></th></tr></thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td>{{ log.room.room_number }}</td>
+                            <td>{{ log.issue_title }}</td>
+                            <td><span class="status-badge status-{{ log.status }}">{{ log.get_status_display }}</span></td>
+                            <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                {% if log.status != "resolved" %}
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="resolve_id" value="{{ log.pk }}">
+                                        <button class="btn btn-outline-primary btn-sm" type="submit">Resolve</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">No maintenance records.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Log issue</h2></div>
+        <form method="post">
+            {% csrf_token %}
+            {% include "partials/form_errors.html" %}
+            <div>{{ form.room.label_tag }}{{ form.room }}</div>
+            <div>{{ form.issue_title.label_tag }}{{ form.issue_title }}</div>
+            <div>{{ form.description.label_tag }}{{ form.description }}</div>
+            <div>{{ form.status.label_tag }}{{ form.status }}</div>
+            <button class="btn btn-primary" type="submit">Add Maintenance</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

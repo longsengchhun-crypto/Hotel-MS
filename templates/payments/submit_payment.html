@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Pay {{ booking.booking_code }} | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact payment-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="eyebrow">QR payment</p>
+            <h1>Pay booking {{ booking.booking_code }}</h1>
+        </div>
+        <div class="page-hero-note">
+            <strong>${{ balance_due }} due</strong>
+            <span>{{ booking.room.name }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container payment-layout">
+        <article class="payment-qr-panel">
+            <div>
+                <p class="eyebrow">Amount due</p>
+                <h2>${{ balance_due }}</h2>
+                <p>{{ setting.payment_instructions }}</p>
+            </div>
+            <div class="qr-frame">
+                {% if qr_source %}
+                    <img src="{{ qr_source }}" alt="Payment QR code for {{ hotel_config.hotel_name }}">
+                {% else %}
+                    <div class="qr-missing">
+                        <i class="bi bi-qr-code"></i>
+                        <strong>Payment QR not configured</strong>
+                        <span>Add a QR image or QR image URL in Dashboard Settings.</span>
+                    </div>
+                {% endif %}
+            </div>
+            <dl class="total-lines compact-lines">
+                <div><dt>Account name</dt><dd>{{ setting.payment_account_name|default:hotel_config.hotel_name }}</dd></div>
+                <div><dt>Account number</dt><dd>{{ setting.payment_account_number|default:"Confirm with reception" }}</dd></div>
+                <div><dt>Booking code</dt><dd>{{ booking.booking_code }}</dd></div>
+            </dl>
+        </article>
+
+        <form class="form-panel" method="post">
+            {% csrf_token %}
+            <h2>Submit payment reference</h2>
+            {% include "partials/form_errors.html" %}
+            {% if existing_submission %}
+                <div class="notice-panel">
+                    <i class="bi bi-check-circle"></i>
+                    <div>
+                        <strong>Reference already submitted</strong>
+                        <p>{{ existing_submission.reference_number }}</p>
+                    </div>
+                </div>
+                <a class="btn btn-primary w-100" href="{% url 'booking_confirmation' booking.booking_code %}">
+                    <i class="bi bi-arrow-left"></i> Back to Booking
+                </a>
+            {% elif balance_due <= 0 %}
+                <div class="notice-panel">
+                    <i class="bi bi-check-circle"></i>
+                    <div>
+                        <strong>Booking fully paid</strong>
+                        <p>No further payment is required.</p>
+                    </div>
+                </div>
+                <a class="btn btn-primary w-100" href="{% url 'booking_confirmation' booking.booking_code %}">
+                    <i class="bi bi-arrow-left"></i> Back to Booking
+                </a>
+            {% else %}
+                <div>{{ form.payment_method.label_tag }}{{ form.payment_method }}</div>
+                <div>{{ form.reference_number.label_tag }}{{ form.reference_number }}</div>
+                <div>{{ form.note.label_tag }}{{ form.note }}</div>
+                <div class="total-preview">
+                    <span>Submitted amount</span>
+                    <strong>${{ balance_due }}</strong>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">
+                    <i class="bi bi-send-check"></i> Submit Payment
+                </button>
+                <p class="small-note">The hotel team receives an instant Telegram alert after submission.</p>
+            {% endif %}
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Guest profile</p>
+        <h1>{{ user.profile.display_name }}</h1>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container narrow">
+        <form class="form-panel" method="post">
+            {% csrf_token %}
+            {% include "partials/form_errors.html" %}
+            <div class="form-grid">
+                <div>{{ form.full_name.label_tag }}{{ form.full_name }}</div>
+                <div>{{ form.phone.label_tag }}{{ form.phone }}</div>
+                <div>{{ form.nationality.label_tag }}{{ form.nationality }}</div>
+                <div>{{ form.passport_or_id.label_tag }}{{ form.passport_or_id }}</div>
+            </div>
+            <div>{{ form.address.label_tag }}{{ form.address }}</div>
+            <button class="btn btn-primary" type="submit">Save Profile</button>
+            <a class="btn btn-outline-primary" href="{% url 'my_bookings' %}">My Bookings</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

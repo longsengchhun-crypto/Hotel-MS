@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve {{ room.name }} | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact booking-hero">
+    <div class="container page-hero-grid">
+        <div>
+        <p class="eyebrow">Reservation</p>
+            <h1>Reserve {{ room.name }}</h1>
+        </div>
+        <div class="page-hero-note">
+            <strong>${{ room.price_per_night }} per night</strong>
+            <span>{{ room.max_guests }} guest{{ room.max_guests|pluralize }} &middot; {{ room.bed_type }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container booking-layout">
+        <article class="booking-summary">
+            {% with image=room.primary_image %}
+                <img src="{% if image and image.source %}{{ image.source }}{% else %}{{ hotel_config.hero_image_url }}{% endif %}" alt="{{ room.name }}">
+            {% endwith %}
+            <h2>{{ room.name }}</h2>
+            <p>{{ room.description }}</p>
+            <dl class="detail-facts">
+                <div><dt>Night</dt><dd>${{ room.price_per_night }}</dd></div>
+                <div><dt>Guests</dt><dd>{{ room.max_guests }}</dd></div>
+                <div><dt>Bed</dt><dd>{{ room.bed_type }}</dd></div>
+            </dl>
+        </article>
+        <form class="form-panel booking-total-source" method="post" data-nightly="{{ room.price_per_night }}" data-tax="{{ hotel_config.tax_percentage }}" data-service="{{ hotel_config.service_fee_percentage }}">
+            {% csrf_token %}
+            <p class="eyebrow">Secure request</p>
+            <h2>Booking details</h2>
+            {% include "partials/form_errors.html" %}
+            <div class="form-grid">
+                <div>{{ form.check_in.label_tag }}{{ form.check_in }}</div>
+                <div>{{ form.check_out.label_tag }}{{ form.check_out }}</div>
+                <div>{{ form.number_of_guests.label_tag }}{{ form.number_of_guests }}</div>
+            </div>
+            <div>{{ form.special_request.label_tag }}{{ form.special_request }}</div>
+            <div class="total-preview" id="bookingTotalPreview">
+                <span>Estimated total</span>
+                <strong>Select dates</strong>
+            </div>
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-calendar-check"></i> Confirm Booking</button>
+            <p class="small-note">After confirmation you can pay by QR or keep the booking unpaid for hotel follow-up.</p>
+        </form>
+    </div>
+</section>
+{% endblock %}

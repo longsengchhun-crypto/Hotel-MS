@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Booking {{ booking.booking_code }} | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact confirmation-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="eyebrow">Booking confirmation</p>
+            <h1>{{ booking.booking_code }}</h1>
+        </div>
+        <div class="page-hero-note">
+            <strong>{{ booking.room.name }}</strong>
+            <span>{{ booking.check_in }} to {{ booking.check_out }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container confirmation-panel">
+        <div>
+            <h2>{{ booking.room.name }}</h2>
+            <p>{{ booking.check_in }} to {{ booking.check_out }} &middot; {{ booking.number_of_nights }} night{{ booking.number_of_nights|pluralize }}</p>
+            <p>Status: <span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></p>
+            <p>Payment: <span class="status-badge payment-{{ booking.payment_status }}">{{ booking.get_payment_status_display }}</span></p>
+        </div>
+        <dl class="total-lines">
+            <div><dt>Subtotal</dt><dd>${{ booking.subtotal }}</dd></div>
+            <div><dt>Tax</dt><dd>${{ booking.tax_amount }}</dd></div>
+            <div><dt>Service fee</dt><dd>${{ booking.service_fee }}</dd></div>
+            <div class="grand"><dt>Total</dt><dd>${{ booking.total_amount }}</dd></div>
+        </dl>
+        <div class="button-row">
+            {% if booking.payment_status != "paid" and booking.status != "cancelled" %}
+                <a class="btn btn-primary" href="{% url 'payment_submit' booking.booking_code %}"><i class="bi bi-qr-code"></i> Pay with QR</a>
+            {% endif %}
+            <a class="btn btn-outline-primary" href="{% url 'my_bookings' %}"><i class="bi bi-receipt"></i> My Bookings</a>
+            <a class="btn btn-outline-primary" href="{% url 'room_list' %}"><i class="bi bi-door-open"></i> Browse Rooms</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

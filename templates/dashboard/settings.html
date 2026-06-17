@@ -1,0 +1,38 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Settings | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Hotel settings{% endblock %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel max-form">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% include "partials/form_errors.html" %}
+        <div class="form-grid">
+            <div>{{ form.hotel_name.label_tag }}{{ form.hotel_name }}</div>
+            <div>{{ form.address.label_tag }}{{ form.address }}</div>
+            <div>{{ form.phone.label_tag }}{{ form.phone }}</div>
+            <div>{{ form.email.label_tag }}{{ form.email }}</div>
+            <div>{{ form.logo.label_tag }}{{ form.logo }}</div>
+            <div>{{ form.hero_image_url.label_tag }}{{ form.hero_image_url }}</div>
+            <div>{{ form.guest_rating.label_tag }}{{ form.guest_rating }}</div>
+            <div>{{ form.location_rating.label_tag }}{{ form.location_rating }}</div>
+            <div>{{ form.check_in_time.label_tag }}{{ form.check_in_time }}</div>
+            <div>{{ form.check_out_time.label_tag }}{{ form.check_out_time }}</div>
+            <div>{{ form.tax_percentage.label_tag }}{{ form.tax_percentage }}</div>
+            <div>{{ form.service_fee_percentage.label_tag }}{{ form.service_fee_percentage }}</div>
+            <div>{{ form.payment_account_name.label_tag }}{{ form.payment_account_name }}</div>
+            <div>{{ form.payment_account_number.label_tag }}{{ form.payment_account_number }}</div>
+            <div>{{ form.payment_qr_image.label_tag }}{{ form.payment_qr_image }}</div>
+            <div>{{ form.payment_qr_image_url.label_tag }}{{ form.payment_qr_image_url }}</div>
+            <div>{{ form.facebook_url.label_tag }}{{ form.facebook_url }}</div>
+            <div>{{ form.instagram_url.label_tag }}{{ form.instagram_url }}</div>
+        </div>
+        <div>{{ form.description.label_tag }}{{ form.description }}</div>
+        <div>{{ form.payment_instructions.label_tag }}{{ form.payment_instructions }}</div>
+        <div>{{ form.cancellation_policy.label_tag }}{{ form.cancellation_policy }}</div>
+        <div>{{ form.terms_and_conditions.label_tag }}{{ form.terms_and_conditions }}</div>
+        <button class="btn btn-primary" type="submit">Save Settings</button>
+    </form>
+</section>
+{% endblock %}

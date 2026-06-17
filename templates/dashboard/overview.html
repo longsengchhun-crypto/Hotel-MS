@@ -1,0 +1,54 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Dashboard | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Overview{% endblock %}
+
+{% block dashboard_content %}
+<div class="stat-grid">
+    <div class="stat-card"><span>Total Bookings</span><strong>{{ stats.total_bookings }}</strong></div>
+    <div class="stat-card"><span>Today's Check-ins</span><strong>{{ stats.today_checkins }}</strong></div>
+    <div class="stat-card"><span>Today's Check-outs</span><strong>{{ stats.today_checkouts }}</strong></div>
+    <div class="stat-card"><span>Available Rooms</span><strong>{{ stats.available_rooms }}</strong></div>
+    <div class="stat-card"><span>Occupied Rooms</span><strong>{{ stats.occupied_rooms }}</strong></div>
+    <div class="stat-card"><span>Monthly Revenue</span><strong>${{ stats.monthly_revenue }}</strong></div>
+    <div class="stat-card"><span>Pending Payments</span><strong>{{ stats.pending_payments }}</strong></div>
+    <div class="stat-card"><span>Cancelled</span><strong>{{ stats.cancelled_bookings }}</strong></div>
+</div>
+
+<section class="dashboard-panel">
+    <div class="panel-heading">
+        <h2>Recent bookings</h2>
+        <a class="btn btn-primary btn-sm" href="{% url 'dashboard_booking_create' %}"><i class="bi bi-plus-lg"></i> Create Booking</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Dates</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in recent_bookings %}
+                    <tr>
+                        <td><a href="{% url 'dashboard_booking_detail' booking.pk %}">{{ booking.booking_code }}</a></td>
+                        <td>{{ booking.guest.profile.display_name }}</td>
+                        <td>{{ booking.room.room_number }}</td>
+                        <td>{{ booking.check_in }} to {{ booking.check_out }}</td>
+                        <td><span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                        <td><span class="status-badge payment-{{ booking.payment_status }}">{{ booking.get_payment_status_display }}</span></td>
+                        <td>${{ booking.total_amount }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

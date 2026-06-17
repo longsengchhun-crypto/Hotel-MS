@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hotel_config.hotel_name }} | Luxury Boutique Hotel in Phnom Penh{% endblock %}
+
+{% block content %}
+<section class="luxury-hero" style="background-image: linear-gradient(90deg, rgba(12, 20, 18, .82), rgba(12, 20, 18, .38)), url('{{ hotel_config.hero_image_url }}');">
+    <div class="container luxury-hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">Daun Penh, Phnom Penh</p>
+            <h1>{{ hotel_config.hotel_name }}</h1>
+            <p>{{ hotel_config.description }}</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{% url 'room_list' %}"><i class="bi bi-calendar2-check"></i> Reserve a Suite</a>
+                <a class="btn btn-ghost" href="{% url 'room_list' %}"><i class="bi bi-door-open"></i> Explore Rooms</a>
+            </div>
+        </div>
+        <div class="hero-signature">
+            <span>{{ hotel_config.guest_rating }}/10</span>
+            <strong>Guest-rated boutique comfort</strong>
+            <small>Steps from Phnom Penh's cultural center</small>
+        </div>
+    </div>
+    <div class="container">
+        <form class="search-panel luxury-search" action="{% url 'room_list' %}" method="get">
+            <div>
+                <label for="check_in">Arrival</label>
+                <input class="form-control" id="check_in" type="date" name="check_in" required>
+            </div>
+            <div>
+                <label for="check_out">Departure</label>
+                <input class="form-control" id="check_out" type="date" name="check_out" required>
+            </div>
+            <div>
+                <label for="guests">Guests</label>
+                <input class="form-control" id="guests" type="number" min="1" name="guests" value="2">
+            </div>
+            <div>
+                <label for="room_type">Room</label>
+                <select class="form-select" id="room_type" name="room_type">
+                    <option value="">Signature room</option>
+                    {% for type in room_types %}
+                        <option value="{{ type.id }}">{{ type.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Check Availability</button>
+        </form>
+    </div>
+</section>
+
+<section class="section-wrap intro-band">
+    <div class="container intro-grid">
+        <div>
+            <p class="eyebrow">Private city retreat</p>
+            <h2>Designed for quiet mornings, polished arrivals, and effortless Phnom Penh stays.</h2>
+        </div>
+        <div class="intro-copy">
+            <p>Warm interiors, clear service, and a calm Daun Penh address give guests the rare feeling of being close to the city while still having space to breathe.</p>
+            <dl class="luxury-stats">
+                <div><dt>Location</dt><dd>{{ hotel_config.location_rating }}/10</dd></div>
+                <div><dt>Check-in</dt><dd>{{ hotel_config.check_in_time|time:"H:i" }}</dd></div>
+                <div><dt>Check-out</dt><dd>{{ hotel_config.check_out_time|time:"H:i" }}</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap room-showcase">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Signature rooms</p>
+                <h2>Rooms with boutique character and practical luxury.</h2>
+            </div>
+            <a class="btn btn-outline-primary" href="{% url 'room_list' %}"><i class="bi bi-grid"></i> View All Rooms</a>
+        </div>
+        <div class="room-grid">
+            {% for room in featured_rooms %}
+                {% include "partials/room_card.html" with room=room %}
+            {% empty %}
+                <p>No rooms have been published yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap service-band">
+    <div class="container service-layout">
+        <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1300&q=80');"></div>
+        <div class="service-copy">
+            <p class="eyebrow">Stay experience</p>
+            <h2>Attentive service without the heavy formality.</h2>
+            <p>Every workflow, from availability to QR payment, is kept clear for guests and visible for staff, so the experience feels considered from first click to checkout.</p>
+            <div class="amenity-grid">
+                {% for amenity in amenities|slice:":8" %}
+                    <span class="amenity-pill"><i class="bi bi-check2"></i> {{ amenity.name }}</span>
+                {% empty %}
+                    <span class="amenity-pill"><i class="bi bi-wifi"></i> Wi-Fi</span>
+                    <span class="amenity-pill"><i class="bi bi-cup-hot"></i> Breakfast</span>
+                    <span class="amenity-pill"><i class="bi bi-car-front"></i> Airport transfer</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container destination-grid">
+        <div class="destination-panel" style="background-image: linear-gradient(180deg, rgba(12, 20, 18, .12), rgba(12, 20, 18, .72)), url('https://images.unsplash.com/photo-1540526171567-1d6e4e60ea56?auto=format&fit=crop&w=1300&q=80');">
+            <div>
+                <p class="eyebrow">Daun Penh address</p>
+                <h2>Close to riverside walks, cafes, embassies, and the old city.</h2>
+            </div>
+        </div>
+        <div class="review-stack">
+            <p class="eyebrow">Guest highlights</p>
+            <h2>Rated {{ hotel_config.guest_rating }} very good</h2>
+            {% for review in reviews %}
+                <blockquote class="review-item">
+                    <strong>{{ review.rating }}/10</strong>
+                    <p>{{ review.comment }}</p>
+                </blockquote>
+            {% empty %}
+                <blockquote class="review-item">
+                    <strong>9/10</strong>
+                    <p>Clean rooms, helpful staff, and an excellent Daun Penh location.</p>
+                </blockquote>
+            {% endfor %}
+            <p class="destination-address"><i class="bi bi-geo-alt"></i> {{ hotel_config.address }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band luxury-cta">
+    <div class="container cta-inner">
+        <div>
+            <p class="eyebrow">Ready to arrive</p>
+            <h2>Reserve a polished city stay at {{ hotel_config.hotel_name }}.</h2>
+        </div>
+        <a class="btn btn-light" href="{% url 'room_list' %}"><i class="bi bi-calendar2-check"></i> Reserve Now</a>
+    </div>
+</section>
+{% endblock %}

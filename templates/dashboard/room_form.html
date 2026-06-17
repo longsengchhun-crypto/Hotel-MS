@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Room Form | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}{% if room.pk %}Edit room{% else %}Add room{% endif %}{% endblock %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel max-form">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% include "partials/form_errors.html" %}
+        <div class="form-grid">
+            <div>{{ form.room_number.label_tag }}{{ form.room_number }}</div>
+            <div>{{ form.name.label_tag }}{{ form.name }}</div>
+            <div>{{ form.room_type.label_tag }}{{ form.room_type }}</div>
+            <div>{{ form.price_per_night.label_tag }}{{ form.price_per_night }}</div>
+            <div>{{ form.max_guests.label_tag }}{{ form.max_guests }}</div>
+            <div>{{ form.bed_type.label_tag }}{{ form.bed_type }}</div>
+            <div>{{ form.room_size.label_tag }}{{ form.room_size }}</div>
+            <div>{{ form.status.label_tag }}{{ form.status }}</div>
+        </div>
+        <div>{{ form.description.label_tag }}{{ form.description }}</div>
+        <div class="check-list-wrap">{{ form.amenities.label_tag }}{{ form.amenities }}</div>
+        <label class="check-inline">{{ form.is_active }} Active room</label>
+        <h2>Room images</h2>
+        {{ formset.management_form }}
+        <div class="image-formset">
+            {% for image_form in formset %}
+                <div class="image-form-row">
+                    {{ image_form.id }}
+                    <div>{{ image_form.image.label_tag }}{{ image_form.image }}</div>
+                    <div>{{ image_form.external_url.label_tag }}{{ image_form.external_url }}</div>
+                    <div>{{ image_form.caption.label_tag }}{{ image_form.caption }}</div>
+                    <label class="check-inline">{{ image_form.is_primary }} Primary</label>
+                    {% if image_form.DELETE %}<label class="check-inline">{{ image_form.DELETE }} Delete</label>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <button class="btn btn-primary" type="submit">Save Room</button>
+        <a class="btn btn-outline-primary" href="{% url 'dashboard_rooms' %}">Back</a>
+    </form>
+</section>
+{% endblock %}

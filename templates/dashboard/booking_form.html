@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Create Booking | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Create booking{% endblock %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel max-form">
+    <form method="post">
+        {% csrf_token %}
+        {% include "partials/form_errors.html" %}
+        <div class="form-grid">
+            <div>{{ form.guest.label_tag }}{{ form.guest }}</div>
+            <div>{{ form.room.label_tag }}{{ form.room }}</div>
+            <div>{{ form.check_in.label_tag }}{{ form.check_in }}</div>
+            <div>{{ form.check_out.label_tag }}{{ form.check_out }}</div>
+            <div>{{ form.number_of_guests.label_tag }}{{ form.number_of_guests }}</div>
+            <div>{{ form.status.label_tag }}{{ form.status }}</div>
+            <div>{{ form.payment_status.label_tag }}{{ form.payment_status }}</div>
+        </div>
+        <div>{{ form.special_request.label_tag }}{{ form.special_request }}</div>
+        <div>{{ form.internal_note.label_tag }}{{ form.internal_note }}</div>
+        <button class="btn btn-primary" type="submit">Create Booking</button>
+        <a class="btn btn-outline-primary" href="{% url 'dashboard_bookings' %}">Back</a>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Rooms | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero rooms-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="eyebrow">Rooms and suites</p>
+            <h1>Choose a room that feels ready before you arrive.</h1>
+        </div>
+        <div class="page-hero-note">
+            <strong>{{ available_room_count }} room{{ available_room_count|pluralize }} available now</strong>
+            <span>Search dates to confirm live booking availability.</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap rooms-section">
+    <div class="container">
+        <form class="availability-strip" method="get">
+            <div>
+                <span>Stay dates</span>
+                <strong>{% if has_date_search %}Matched for you{% else %}Available now{% endif %}</strong>
+            </div>
+            <div>
+                <label>Arrival</label>
+                <input class="form-control" type="date" name="check_in" value="{{ filters.check_in }}">
+            </div>
+            <div>
+                <label>Departure</label>
+                <input class="form-control" type="date" name="check_out" value="{{ filters.check_out }}">
+            </div>
+            <div>
+                <label>Guests</label>
+                <input class="form-control" type="number" min="1" name="guests" value="{{ filters.guests|default:1 }}">
+            </div>
+            <div>
+                <label>Room style</label>
+                <select class="form-select" name="room_type">
+                    <option value="">All styles</option>
+                    {% for type in room_types %}
+                        <option value="{{ type.id }}" {% if filters.room_type == type.id|stringformat:"s" %}selected{% endif %}>{{ type.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Search</button>
+            <a class="btn btn-outline-primary" href="{% url 'room_list' %}"><i class="bi bi-arrow-counterclockwise"></i> Reset</a>
+        </form>
+        <div class="section-heading slim">
+            <div>
+                <p class="eyebrow">{{ rooms|length }} available result{{ rooms|length|pluralize }}</p>
+                <h2>{% if has_date_search %}Available for your dates{% else %}Ready-to-book rooms{% endif %}</h2>
+            </div>
+        </div>
+        <div class="room-grid two premium-room-grid">
+            {% for room in rooms %}
+                {% include "partials/room_card.html" with room=room %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No rooms found</h3>
+                    <p>Try changing the date range, guest count, or room style.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

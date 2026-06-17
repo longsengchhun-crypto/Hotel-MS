@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ room.name }} | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="room-detail-hero">
+    <div class="container">
+        <div class="room-detail-heading">
+            <div>
+                <p class="eyebrow">{{ room.room_type.name }}</p>
+                <h1>{{ room.name }}</h1>
+            </div>
+            <div class="detail-price">${{ room.price_per_night }} <span>/ night</span></div>
+        </div>
+        <div class="gallery-grid">
+            {% for image in room.images.all %}
+                <img src="{{ image.source }}" alt="{{ image.caption|default:room.name }}">
+            {% empty %}
+                <img src="{{ hotel_config.hero_image_url }}" alt="{{ room.name }}">
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container detail-layout">
+        <article class="room-story">
+            <p class="lead">{{ room.description }}</p>
+            <dl class="detail-facts">
+                <div><dt>Night</dt><dd>${{ room.price_per_night }}</dd></div>
+                <div><dt>Guests</dt><dd>{{ room.max_guests }}</dd></div>
+                <div><dt>Bed</dt><dd>{{ room.bed_type }}</dd></div>
+                <div><dt>Size</dt><dd>{{ room.room_size|default:"Comfortable city room" }}</dd></div>
+            </dl>
+            <h2>Included comforts</h2>
+            <div class="amenity-grid inline">
+                {% for amenity in room.amenities.all %}
+                    <span class="amenity-pill"><i class="bi bi-check2"></i> {{ amenity.name }}</span>
+                {% empty %}
+                    <span class="amenity-pill"><i class="bi bi-check2"></i> Essential room amenities</span>
+                {% endfor %}
+            </div>
+            <h2>House rules</h2>
+            <p>{{ hotel_config.terms_and_conditions }}</p>
+            <h2>More rooms to consider</h2>
+            <div class="room-grid two">
+                {% for similar in similar_rooms %}
+                    {% include "partials/room_card.html" with room=similar %}
+                {% empty %}
+                    <p>No similar rooms are currently listed.</p>
+                {% endfor %}
+            </div>
+        </article>
+        <aside class="booking-panel luxury-booking-panel">
+            <p class="eyebrow">Reserve</p>
+            <h2>Confirm your stay</h2>
+            <p class="price-line">${{ room.price_per_night }} <span>per night</span></p>
+            <form action="{% url 'booking_create' room.pk %}" method="get">
+                <label>Arrival</label>
+                <input class="form-control" type="date" name="check_in" required>
+                <label>Departure</label>
+                <input class="form-control" type="date" name="check_out" required>
+                <label>Guests</label>
+                <input class="form-control" type="number" min="1" max="{{ room.max_guests }}" name="guests" value="1">
+                <button class="btn btn-primary w-100" type="submit"><i class="bi bi-calendar-check"></i> Reserve Now</button>
+            </form>
+            <p class="small-note">Tax, service fee, and QR payment options appear before confirmation.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

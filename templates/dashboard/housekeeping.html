@@ -1,0 +1,37 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Housekeeping | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Housekeeping{% endblock %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Room</th><th>Type</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+                {% for room in rooms %}
+                    <tr>
+                        <td>{{ room.room_number }} - {{ room.name }}</td>
+                        <td>{{ room.room_type.name }}</td>
+                        <td><span class="status-badge status-{{ room.status }}">{{ room.get_status_display }}</span></td>
+                        <td>
+                            <form class="inline-form" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="room_id" value="{{ room.pk }}">
+                                <select class="form-select form-select-sm" name="status">
+                                    {% for value,label in status_choices %}
+                                        <option value="{{ value }}" {% if room.status == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-outline-primary btn-sm" type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">No rooms available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

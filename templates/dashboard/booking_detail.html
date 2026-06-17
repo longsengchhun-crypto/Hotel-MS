@@ -1,0 +1,66 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}{{ booking.booking_code }} | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Booking {{ booking.booking_code }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-two">
+    <section class="dashboard-panel">
+        <div class="panel-heading">
+            <h2>Booking actions</h2>
+        </div>
+        <div class="action-grid">
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm"><button class="btn btn-outline-primary" type="submit">Confirm Booking</button></form>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_in"><button class="btn btn-outline-primary" type="submit">Check In</button></form>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_out"><button class="btn btn-outline-primary" type="submit">Check Out</button></form>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="mark_paid"><button class="btn btn-outline-primary" type="submit">Verify / Mark Paid</button></form>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="btn btn-outline-danger" type="submit">Cancel Booking</button></form>
+        </div>
+        <dl class="total-lines compact-lines">
+            <div><dt>Guest</dt><dd>{{ booking.guest.profile.display_name }}</dd></div>
+            <div><dt>Room</dt><dd>{{ booking.room.room_number }} - {{ booking.room.name }}</dd></div>
+            <div><dt>Status</dt><dd><span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></dd></div>
+            <div><dt>Payment</dt><dd><span class="status-badge payment-{{ booking.payment_status }}">{{ booking.get_payment_status_display }}</span></dd></div>
+            <div class="grand"><dt>Total</dt><dd>${{ booking.total_amount }}</dd></div>
+        </dl>
+        <h3>Payments</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Amount</th><th>Method</th><th>Status</th><th>Reference</th></tr></thead>
+                <tbody>
+                    {% for payment in booking.payments.all %}
+                        <tr>
+                            <td>${{ payment.amount }}</td>
+                            <td>{{ payment.get_payment_method_display }}</td>
+                            <td><span class="status-badge payment-{{ payment.payment_status }}">{{ payment.get_payment_status_display }}</span></td>
+                            <td>{{ payment.reference_number }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4">No payments recorded.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Edit booking</h2></div>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="save">
+            {% include "partials/form_errors.html" %}
+            <div class="form-grid">
+                <div>{{ form.guest.label_tag }}{{ form.guest }}</div>
+                <div>{{ form.room.label_tag }}{{ form.room }}</div>
+                <div>{{ form.check_in.label_tag }}{{ form.check_in }}</div>
+                <div>{{ form.check_out.label_tag }}{{ form.check_out }}</div>
+                <div>{{ form.number_of_guests.label_tag }}{{ form.number_of_guests }}</div>
+                <div>{{ form.status.label_tag }}{{ form.status }}</div>
+                <div>{{ form.payment_status.label_tag }}{{ form.payment_status }}</div>
+            </div>
+            <div>{{ form.special_request.label_tag }}{{ form.special_request }}</div>
+            <div>{{ form.internal_note.label_tag }}{{ form.internal_note }}</div>
+            <button class="btn btn-primary" type="submit">Save Booking</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

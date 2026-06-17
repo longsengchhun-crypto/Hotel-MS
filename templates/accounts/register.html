@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Register | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <form class="auth-panel wide" method="post">
+        {% csrf_token %}
+        <p class="eyebrow">Guest account</p>
+        <h1>Create account</h1>
+        {% include "partials/form_errors.html" %}
+        <div class="form-grid">
+            <div>{{ form.full_name.label_tag }}{{ form.full_name }}</div>
+            <div>{{ form.email.label_tag }}{{ form.email }}</div>
+            <div>{{ form.phone.label_tag }}{{ form.phone }}</div>
+            <div>{{ form.nationality.label_tag }}{{ form.nationality }}</div>
+            <div>{{ form.password1.label_tag }}{{ form.password1 }}</div>
+            <div>{{ form.password2.label_tag }}{{ form.password2 }}</div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Register</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Login | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <form class="auth-panel" method="post">
+        {% csrf_token %}
+        <p class="eyebrow">Welcome back</p>
+        <h1>Login</h1>
+        {% include "partials/form_errors.html" %}
+        <div>{{ form.username.label_tag }}{{ form.username }}</div>
+        <div>{{ form.password.label_tag }}{{ form.password }}</div>
+        <button class="btn btn-primary w-100" type="submit">Login</button>
+        <p class="auth-foot">New guest? <a href="{% url 'register' %}">Create an account</a></p>
+    </form>
+</section>
+{% endblock %}

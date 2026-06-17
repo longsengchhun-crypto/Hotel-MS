@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings | {{ hotel_config.hotel_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Guest account</p>
+        <h1>My bookings</h1>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="container table-panel">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Room</th>
+                        <th>Dates</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td><a href="{% url 'booking_confirmation' booking.booking_code %}">{{ booking.booking_code }}</a></td>
+                            <td>{{ booking.room.name }}</td>
+                            <td>{{ booking.check_in }} to {{ booking.check_out }}</td>
+                            <td>${{ booking.total_amount }}</td>
+                            <td><span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                            <td><span class="status-badge payment-{{ booking.payment_status }}">{{ booking.get_payment_status_display }}</span></td>
+                            <td>
+                                {% if booking.payment_status != "paid" and booking.status != "cancelled" %}
+                                    <a class="btn btn-primary btn-sm" href="{% url 'payment_submit' booking.booking_code %}"><i class="bi bi-qr-code"></i> Pay</a>
+                                {% endif %}
+                                {% if booking.can_cancel %}
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="booking_code" value="{{ booking.booking_code }}">
+                                        <button class="btn btn-outline-danger btn-sm" type="submit">Cancel</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="7">No bookings yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

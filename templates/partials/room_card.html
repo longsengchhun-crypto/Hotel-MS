@@ -1,0 +1,33 @@
+<article class="room-card">
+    <a href="{% url 'room_detail' room.pk %}" class="room-card-image">
+        {% with image=room.primary_image %}
+            {% if image and image.source %}
+                <img src="{{ image.source }}" alt="{{ room.name }}">
+            {% else %}
+                <img src="{{ hotel_config.hero_image_url }}" alt="{{ room.name }}">
+            {% endif %}
+        {% endwith %}
+        <span class="room-price">${{ room.price_per_night }} <small>/ night</small></span>
+    </a>
+    <div class="room-card-body">
+        <div class="room-card-top">
+            <span>{{ room.room_type.name }}</span>
+            <span class="status-badge status-{{ room.status }}">{{ room.get_status_display }}</span>
+        </div>
+        <h3>{{ room.name }}</h3>
+        <p>{{ room.description|truncatewords:18 }}</p>
+        <dl class="room-facts">
+            <div><dt>Guests</dt><dd>{{ room.max_guests }}</dd></div>
+            <div><dt>Bed</dt><dd>{{ room.bed_type }}</dd></div>
+            <div><dt>Size</dt><dd>{{ room.room_size|default:"City room" }}</dd></div>
+        </dl>
+        <div class="button-row">
+            <a class="btn btn-outline-primary" href="{% url 'room_detail' room.pk %}"><i class="bi bi-eye"></i> View Suite</a>
+            {% if room.status == "maintenance" or room.status == "out_of_service" %}
+                <span class="btn btn-light disabled"><i class="bi bi-calendar-x"></i> Unavailable</span>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'booking_create' room.pk %}{% if request.GET.check_in and request.GET.check_out %}?check_in={{ request.GET.check_in }}&check_out={{ request.GET.check_out }}{% if request.GET.guests %}&guests={{ request.GET.guests }}{% endif %}{% endif %}"><i class="bi bi-calendar-check"></i> Book Now</a>
+            {% endif %}
+        </div>
+    </div>
+</article>

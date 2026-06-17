@@ -1,0 +1,54 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Staff | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Staff and roles{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-two">
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Staff accounts</h2></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Update role</th></tr></thead>
+                <tbody>
+                    {% for staff in staff_profiles %}
+                        <tr>
+                            <td>{{ staff.display_name }}</td>
+                            <td>{{ staff.user.email }}</td>
+                            <td>{{ staff.get_role_display }}</td>
+                            <td>
+                                <form class="inline-form" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="update_role" value="1">
+                                    <input type="hidden" name="profile_id" value="{{ staff.pk }}">
+                                    <select class="form-select form-select-sm" name="role">
+                                        {% for value,label in role_choices %}
+                                            <option value="{{ value }}" {% if staff.role == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button class="btn btn-outline-primary btn-sm" type="submit">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4">No staff accounts.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Create staff account</h2></div>
+        <form method="post">
+            {% csrf_token %}
+            {% include "partials/form_errors.html" %}
+            <div>{{ form.full_name.label_tag }}{{ form.full_name }}</div>
+            <div>{{ form.email.label_tag }}{{ form.email }}</div>
+            <div>{{ form.role.label_tag }}{{ form.role }}</div>
+            <div>{{ form.phone.label_tag }}{{ form.phone }}</div>
+            <div>{{ form.password.label_tag }}{{ form.password }}</div>
+            <button class="btn btn-primary" type="submit">Create Staff</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

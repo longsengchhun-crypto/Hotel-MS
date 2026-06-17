@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Reports | {{ hotel_config.hotel_name }}{% endblock %}
+{% block dashboard_title %}Reports and analytics{% endblock %}
+
+{% block dashboard_content %}
+<div class="stat-grid">
+    <div class="stat-card"><span>Daily Bookings</span><strong>{{ daily_bookings }}</strong></div>
+    <div class="stat-card"><span>Monthly Revenue</span><strong>${{ monthly_revenue }}</strong></div>
+    <div class="stat-card"><span>Occupancy Rate</span><strong>{{ occupancy_rate }}%</strong></div>
+    <div class="stat-card"><span>Cancelled</span><strong>{{ cancelled_bookings }}</strong></div>
+    <div class="stat-card"><span>Pending Payments</span><strong>{{ pending_payments }}</strong></div>
+    <div class="stat-card"><span>Check-ins Today</span><strong>{{ checkins_today }}</strong></div>
+    <div class="stat-card"><span>Check-outs Today</span><strong>{{ checkouts_today }}</strong></div>
+</div>
+
+<div class="dashboard-two">
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Room performance</h2></div>
+        <div class="bar-list">
+            {% for item in room_performance %}
+                <div class="bar-row">
+                    <span>{{ item.room__name }}</span>
+                    <div><i style="width: {{ item.percent }}%"></i></div>
+                    <strong>{{ item.total }}</strong>
+                </div>
+            {% empty %}
+                <p>No booking data yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="dashboard-panel">
+        <div class="panel-heading"><h2>Guest nationality</h2></div>
+        <div class="bar-list">
+            {% for item in nationality_summary %}
+                <div class="bar-row">
+                    <span>{{ item.label }}</span>
+                    <div><i style="width: {{ item.percent }}%"></i></div>
+                    <strong>{{ item.total }}</strong>
+                </div>
+            {% empty %}
+                <p>No guest data yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
