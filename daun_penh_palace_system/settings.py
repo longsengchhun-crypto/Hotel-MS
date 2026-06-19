@@ -98,7 +98,7 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_VERSION = os.getenv("STATIC_VERSION", "20260617-client-brand-v2")
+STATIC_VERSION = os.getenv("STATIC_VERSION", "20260619-professional-ui")
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
