@@ -11,6 +11,7 @@ from accounts.models import Profile
 from accounts.permissions import STAFF_ROLES, dashboard_required, role_required
 from bookings.forms import DashboardBookingForm
 from bookings.models import Booking
+from bookings.services import apply_booking_action
 from hotel.forms import HotelSettingForm
 from hotel.models import HotelSetting
 from payments.forms import PaymentForm
@@ -97,45 +98,15 @@ def booking_detail(request, pk):
                 messages.success(request, "Booking updated.")
                 return redirect("dashboard_booking_detail", pk=booking.pk)
         else:
-            _apply_booking_action(booking, action, request.user)
+            success, message = apply_booking_action(booking, action, request.user)
+            if success:
+                messages.success(request, message)
+            else:
+                messages.warning(request, message)
             return redirect("dashboard_booking_detail", pk=booking.pk)
     else:
         form = DashboardBookingForm(instance=booking)
     return render(request, "dashboard/booking_detail.html", {"booking": booking, "form": form})
-
-
-def _apply_booking_action(booking, action, user):
-    if action == "confirm" and booking.status == Booking.PENDING:
-        booking.status = Booking.CONFIRMED
-        booking.save(update_fields=["status", "updated_at"])
-    elif action == "cancel" and booking.status not in {Booking.CHECKED_OUT, Booking.CANCELLED}:
-        booking.status = Booking.CANCELLED
-        booking.save(update_fields=["status", "updated_at"])
-    elif action == "check_in" and booking.can_check_in():
-        booking.status = Booking.CHECKED_IN
-        booking.room.status = Room.OCCUPIED
-        booking.room.save(update_fields=["status", "updated_at"])
-        booking.save(update_fields=["status", "updated_at"])
-    elif action == "check_out" and booking.can_check_out():
-        booking.status = Booking.CHECKED_OUT
-        booking.room.status = Room.CLEANING
-        booking.room.save(update_fields=["status", "updated_at"])
-        booking.save(update_fields=["status", "updated_at"])
-    elif action == "mark_paid":
-        submitted_payments = booking.payments.filter(payment_status=Payment.SUBMITTED)
-        if submitted_payments.exists():
-            for payment in submitted_payments:
-                payment.payment_status = Payment.PAID
-                payment.note = f"{payment.note}\nVerified by {user.get_username()} from dashboard.".strip()
-                payment.save()
-        else:
-            Payment.objects.create(
-                booking=booking,
-                amount=booking.balance_due or booking.total_amount,
-                payment_method=Payment.CASH,
-                payment_status=Payment.PAID,
-                note=f"Marked paid by {user.get_username()} from dashboard.",
-            )
 
 
 @dashboard_required

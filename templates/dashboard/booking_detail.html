@@ -10,11 +10,21 @@
             <h2>Booking actions</h2>
         </div>
         <div class="action-grid">
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm"><button class="btn btn-outline-primary" type="submit">Confirm Booking</button></form>
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_in"><button class="btn btn-outline-primary" type="submit">Check In</button></form>
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_out"><button class="btn btn-outline-primary" type="submit">Check Out</button></form>
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="mark_paid"><button class="btn btn-outline-primary" type="submit">Verify / Mark Paid</button></form>
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="btn btn-outline-danger" type="submit">Cancel Booking</button></form>
+            {% if booking.status == "pending" %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm"><button class="btn btn-outline-primary" type="submit">Confirm Booking</button></form>
+            {% endif %}
+            {% if booking.can_check_in %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_in"><button class="btn btn-outline-primary" type="submit">Check In</button></form>
+            {% endif %}
+            {% if booking.can_check_out %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="check_out"><button class="btn btn-outline-primary" type="submit">Check Out</button></form>
+            {% endif %}
+            {% if booking.payment_status != "paid" %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="mark_paid"><button class="btn btn-outline-primary" type="submit">Verify / Mark Paid</button></form>
+            {% endif %}
+            {% if booking.can_staff_cancel %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="btn btn-outline-danger" type="submit">Cancel Booking</button></form>
+            {% endif %}
         </div>
         <dl class="total-lines compact-lines">
             <div><dt>Guest</dt><dd>{{ booking.guest.profile.display_name }}</dd></div>

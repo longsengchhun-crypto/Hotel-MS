@@ -9,6 +9,7 @@ from django.utils import timezone
 from hotel.models import HotelSetting
 from rooms.models import Room, RoomType
 
+from .forms import BookingCreateForm
 from .models import Booking
 
 
@@ -67,3 +68,18 @@ class BookingLogicTests(TestCase):
         )
         with self.assertRaises(ValidationError):
             second.full_clean()
+
+    def test_public_booking_form_rejects_past_check_in(self):
+        today = timezone.localdate()
+        form = BookingCreateForm(
+            data={
+                "check_in": today - timedelta(days=1),
+                "check_out": today + timedelta(days=1),
+                "number_of_guests": 1,
+                "special_request": "",
+            },
+            room=self.room,
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("check_in", form.errors)

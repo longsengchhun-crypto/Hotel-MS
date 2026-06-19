@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ hotel_config.hotel_name }} | Luxury Boutique Hotel in Phnom Penh{% endblock %}
+{% block title %}{{ hotel_config.hotel_name }} | Classic Boutique Hotel in Phnom Penh{% endblock %}
 
 {% block content %}
 <section class="luxury-hero" style="background-image: linear-gradient(90deg, rgba(12, 20, 18, .82), rgba(12, 20, 18, .38)), url('{{ hotel_config.hero_image_url }}');">
@@ -15,9 +15,9 @@
             </div>
         </div>
         <div class="hero-signature">
-            <span>{{ hotel_config.guest_rating }}/10</span>
-            <strong>Guest-rated boutique comfort</strong>
-            <small>Steps from Phnom Penh's cultural center</small>
+            <span>Since 1998</span>
+            <strong>A classic boutique near Phnom Penh's heritage center</strong>
+            <small>One minute from the Royal Palace and National Museum</small>
         </div>
     </div>
     <div class="container">
@@ -52,10 +52,10 @@
     <div class="container intro-grid">
         <div>
             <p class="eyebrow">Private city retreat</p>
-            <h2>Designed for quiet mornings, polished arrivals, and effortless Phnom Penh stays.</h2>
+            <h2>A classic boutique stay shaped around Phnom Penh's royal and cultural quarter.</h2>
         </div>
         <div class="intro-copy">
-            <p>Warm interiors, clear service, and a calm Daun Penh address give guests the rare feeling of being close to the city while still having space to breathe.</p>
+            <p>Since 1998, Daun Penh Palace Boutique has offered a calm city base just a minute from the Royal Palace and the National Museum, close to riverside walks, cafes, and the old city.</p>
             <dl class="luxury-stats">
                 <div><dt>Location</dt><dd>{{ hotel_config.location_rating }}/10</dd></div>
                 <div><dt>Check-in</dt><dd>{{ hotel_config.check_in_time|time:"H:i" }}</dd></div>
@@ -89,8 +89,8 @@
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1300&q=80');"></div>
         <div class="service-copy">
             <p class="eyebrow">Stay experience</p>
-            <h2>Attentive service without the heavy formality.</h2>
-            <p>Every workflow, from availability to QR payment, is kept clear for guests and visible for staff, so the experience feels considered from first click to checkout.</p>
+            <h2>Classic boutique service with clear modern operations.</h2>
+            <p>The guest journey stays simple while staff keep availability, payments, housekeeping, and booking follow-up visible from the dashboard.</p>
             <div class="amenity-grid">
                 {% for amenity in amenities|slice:":8" %}
                     <span class="amenity-pill"><i class="bi bi-check2"></i> {{ amenity.name }}</span>
@@ -109,7 +109,7 @@
         <div class="destination-panel" style="background-image: linear-gradient(180deg, rgba(12, 20, 18, .12), rgba(12, 20, 18, .72)), url('https://images.unsplash.com/photo-1540526171567-1d6e4e60ea56?auto=format&fit=crop&w=1300&q=80');">
             <div>
                 <p class="eyebrow">Daun Penh address</p>
-                <h2>Close to riverside walks, cafes, embassies, and the old city.</h2>
+                <h2>Just a minute from the Royal Palace and the National Museum.</h2>
             </div>
         </div>
         <div class="review-stack">

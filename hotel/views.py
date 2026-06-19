@@ -6,9 +6,9 @@ from rooms.models import Amenity, Room, RoomType
 
 def home(request):
     featured_rooms = (
-        Room.objects.filter(is_active=True)
+        Room.objects.filter(is_active=True, status=Room.AVAILABLE)
         .select_related("room_type")
-        .prefetch_related("images", "amenities")[:3]
+        .prefetch_related("images", "amenities")[:6]
     )
     amenities = Amenity.objects.all()[:8]
     reviews = Review.objects.filter(is_visible=True).select_related("guest", "booking")[:3]

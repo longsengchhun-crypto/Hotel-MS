@@ -129,8 +129,12 @@ class Booking(models.Model):
     def can_cancel(self):
         return self.status in {self.PENDING, self.CONFIRMED} and self.check_in > timezone.localdate()
 
+    def can_staff_cancel(self):
+        return self.status in {self.PENDING, self.CONFIRMED}
+
     def can_check_in(self):
-        return self.status == self.CONFIRMED
+        today = timezone.localdate()
+        return self.status == self.CONFIRMED and self.check_in <= today < self.check_out
 
     def can_check_out(self):
         return self.status == self.CHECKED_IN

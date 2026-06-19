@@ -55,16 +55,27 @@
             <p class="eyebrow">Reserve</p>
             <h2>Confirm your stay</h2>
             <p class="price-line">${{ room.price_per_night }} <span>per night</span></p>
-            <form action="{% url 'booking_create' room.pk %}" method="get">
-                <label>Arrival</label>
-                <input class="form-control" type="date" name="check_in" required>
-                <label>Departure</label>
-                <input class="form-control" type="date" name="check_out" required>
-                <label>Guests</label>
-                <input class="form-control" type="number" min="1" max="{{ room.max_guests }}" name="guests" value="1">
-                <button class="btn btn-primary w-100" type="submit"><i class="bi bi-calendar-check"></i> Reserve Now</button>
-            </form>
-            <p class="small-note">Tax, service fee, and QR payment options appear before confirmation.</p>
+            {% if room.accepts_reservations %}
+                <form action="{% url 'booking_create' room.pk %}" method="get">
+                    <label>Arrival</label>
+                    <input class="form-control" type="date" name="check_in" required>
+                    <label>Departure</label>
+                    <input class="form-control" type="date" name="check_out" required>
+                    <label>Guests</label>
+                    <input class="form-control" type="number" min="1" max="{{ room.max_guests }}" name="guests" value="1">
+                    <button class="btn btn-primary w-100" type="submit"><i class="bi bi-calendar-check"></i> Reserve Now</button>
+                </form>
+                <p class="small-note">Tax, service fee, and QR payment options appear before confirmation.</p>
+            {% else %}
+                <div class="notice-panel">
+                    <i class="bi bi-calendar-x"></i>
+                    <div>
+                        <strong>This room is temporarily unavailable</strong>
+                        <p>Please choose another room or check again later.</p>
+                    </div>
+                </div>
+                <a class="btn btn-primary w-100" href="{% url 'room_list' %}"><i class="bi bi-door-open"></i> Browse Rooms</a>
+            {% endif %}
         </aside>
     </div>
 </section>

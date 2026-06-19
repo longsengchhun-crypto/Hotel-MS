@@ -127,10 +127,16 @@ label {
 }
 
 .brand-mark img {
-  height: 34px;
-  width: 34px;
-  border-radius: 6px;
-  object-fit: cover;
+  height: 44px;
+  width: 44px;
+  border: 1px solid rgba(155, 0, 8, 0.16);
+  border-radius: 999px;
+  object-fit: contain;
+}
+
+.brand-mark span {
+  line-height: 1.15;
+  max-width: min(52vw, 360px);
 }
 
 .nav-link {
@@ -588,6 +594,10 @@ dd {
   font-size: 42px;
 }
 
+.payment-qr-panel .total-lines {
+  grid-column: 1 / -1;
+}
+
 .qr-frame {
   align-items: center;
   aspect-ratio: 1;
@@ -756,6 +766,16 @@ dd {
   gap: 4px;
   margin-bottom: 16px;
   padding: 0 8px 18px;
+}
+
+.sidebar-logo {
+  background: #fff;
+  border-radius: 999px;
+  height: 64px;
+  margin-bottom: 10px;
+  object-fit: contain;
+  padding: 3px;
+  width: 64px;
 }
 
 .sidebar-title span {
@@ -1054,6 +1074,11 @@ dd {
     padding: 18px;
   }
 
+  .brand-mark span {
+    font-size: 14px;
+    max-width: 58vw;
+  }
+
   .dashboard-sidebar nav {
     grid-template-columns: 1fr;
   }
@@ -1124,27 +1149,18 @@ body.public-site {
 }
 
 .public-site .brand-mark {
+  align-items: center;
   color: var(--ink);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-.public-site .brand-mark::before {
-  align-items: center;
-  background: linear-gradient(135deg, var(--teal), var(--gold));
-  border-radius: 999px;
-  color: #fff;
-  content: "D";
-  display: inline-flex;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 18px;
-  height: 36px;
-  justify-content: center;
-  width: 36px;
-}
-
 .public-site .brand-mark img {
-  display: none;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(155, 0, 8, 0.12);
+  display: block;
+  height: 48px;
+  width: 48px;
 }
 
 .public-site .nav-link {

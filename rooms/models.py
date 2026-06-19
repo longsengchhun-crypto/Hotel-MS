@@ -65,8 +65,14 @@ class Room(models.Model):
     def primary_image(self):
         return self.images.filter(is_primary=True).first() or self.images.first()
 
+    @property
+    def accepts_reservations(self):
+        return self.is_active and self.status not in {self.MAINTENANCE, self.OUT_OF_SERVICE}
+
     def is_available_for_dates(self, check_in, check_out):
-        if self.status in {self.MAINTENANCE, self.OUT_OF_SERVICE} or not self.is_active:
+        if not check_in or not check_out or check_out <= check_in:
+            return False
+        if not self.accepts_reservations:
             return False
         from bookings.models import Booking
 

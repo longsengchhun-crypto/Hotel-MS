@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block body_class %}dashboard-site{% endblock %}
 
@@ -6,6 +7,11 @@
 <div class="dashboard-shell">
     <aside class="dashboard-sidebar">
         <div class="sidebar-title">
+            {% if hotel_config.logo %}
+                <img class="sidebar-logo" src="{{ hotel_config.logo.url }}" alt="{{ hotel_config.hotel_name }}">
+            {% else %}
+                <img class="sidebar-logo" src="{% static 'img/daun-penh-palace-logo.svg' %}?v={{ static_version }}" alt="{{ hotel_config.hotel_name }}">
+            {% endif %}
             <strong>{{ hotel_config.hotel_name }}</strong>
             <span>Hotel Management</span>
         </div>

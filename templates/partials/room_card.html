@@ -23,7 +23,7 @@
         </dl>
         <div class="button-row">
             <a class="btn btn-outline-primary" href="{% url 'room_detail' room.pk %}"><i class="bi bi-eye"></i> View Suite</a>
-            {% if room.status == "maintenance" or room.status == "out_of_service" %}
+            {% if not room.accepts_reservations %}
                 <span class="btn btn-light disabled"><i class="bi bi-calendar-x"></i> Unavailable</span>
             {% else %}
                 <a class="btn btn-primary" href="{% url 'booking_create' room.pk %}{% if request.GET.check_in and request.GET.check_out %}?check_in={{ request.GET.check_in }}&check_out={{ request.GET.check_out }}{% if request.GET.guests %}&guests={{ request.GET.guests }}{% endif %}{% endif %}"><i class="bi bi-calendar-check"></i> Book Now</a>

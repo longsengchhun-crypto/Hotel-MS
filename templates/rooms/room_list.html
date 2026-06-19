@@ -47,6 +47,9 @@
             <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Search</button>
             <a class="btn btn-outline-primary" href="{% url 'room_list' %}"><i class="bi bi-arrow-counterclockwise"></i> Reset</a>
         </form>
+        {% if date_error %}
+            <div class="alert alert-warning" role="alert">{{ date_error }}</div>
+        {% endif %}
         <div class="section-heading slim">
             <div>
                 <p class="eyebrow">{{ rooms|length }} available result{{ rooms|length|pluralize }}</p>

@@ -32,6 +32,10 @@ class Command(BaseCommand):
         setting.address = "Street 19z, Daun Penh, Phnom Penh, Cambodia"
         setting.phone = "+855 23 456 789"
         setting.email = "reservations@daunpenhpalace.com"
+        setting.description = (
+            "Since 1998, Daun Penh Palace Boutique has been a classic boutique stay "
+            "located just a minute from the Royal Palace and the National Museum."
+        )
         setting.guest_rating = Decimal("8.5")
         setting.location_rating = Decimal("9.1")
         setting.tax_percentage = Decimal("10.00")
@@ -39,6 +43,7 @@ class Command(BaseCommand):
         setting.payment_account_name = "Daun Penh Palace Boutique"
         setting.payment_account_number = "Add bank account in Dashboard Settings"
         setting.payment_instructions = "Scan the hotel QR, pay the exact booking total, then submit the bank reference number."
+        setting.facebook_url = "https://www.facebook.com/DaunPenhPalace"
         setting.save()
 
         users = self._seed_users()
@@ -80,6 +85,12 @@ class Command(BaseCommand):
             "Mini fridge",
             "Airport transfer",
             "Daily housekeeping",
+            "Rain shower",
+            "Private balcony",
+            "Kitchenette",
+            "In-room safe",
+            "Laundry service",
+            "Bathtub",
         ]
         return {name: Amenity.objects.get_or_create(name=name)[0] for name in names}
 
@@ -89,6 +100,8 @@ class Command(BaseCommand):
             ("Premier Balcony", "Larger room with balcony and warm city views.", Decimal("78.00")),
             ("Family Suite", "Spacious suite for families or longer Phnom Penh visits.", Decimal("105.00")),
             ("Executive Apartment", "Apartment-style stay with work and lounge space.", Decimal("135.00")),
+            ("Heritage Twin", "Refined twin room for colleagues, friends, or flexible stays.", Decimal("68.00")),
+            ("Royal Suite", "Top-floor suite with generous lounge space and premium comforts.", Decimal("185.00")),
         ]
         room_types = {}
         for name, description, price in data:
@@ -116,6 +129,48 @@ class Command(BaseCommand):
                 ],
             },
             {
+                "room_number": "202",
+                "name": "Deluxe Courtyard Room",
+                "room_type": room_types["Deluxe Room"],
+                "price_per_night": Decimal("58.00"),
+                "max_guests": 2,
+                "bed_type": "1 queen bed",
+                "room_size": "30 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private bathroom", "Rain shower", "In-room safe"],
+                "images": [
+                    "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1598928636135-d146006ff4be?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "203",
+                "name": "Deluxe City Room",
+                "room_type": room_types["Deluxe Room"],
+                "price_per_night": Decimal("62.00"),
+                "max_guests": 2,
+                "bed_type": "1 king bed",
+                "room_size": "31 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Workspace", "Smart TV", "Daily housekeeping"],
+                "images": [
+                    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "204",
+                "name": "Heritage Twin Room",
+                "room_type": room_types["Heritage Twin"],
+                "price_per_night": Decimal("68.00"),
+                "max_guests": 2,
+                "bed_type": "2 single beds",
+                "room_size": "32 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private bathroom", "Workspace", "In-room safe"],
+                "images": [
+                    "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
                 "room_number": "305",
                 "name": "Premier Balcony Room",
                 "room_type": room_types["Premier Balcony"],
@@ -127,6 +182,48 @@ class Command(BaseCommand):
                 "images": [
                     "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80",
                     "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "301",
+                "name": "Premier Garden Balcony",
+                "room_type": room_types["Premier Balcony"],
+                "price_per_night": Decimal("82.00"),
+                "max_guests": 2,
+                "bed_type": "1 queen bed",
+                "room_size": "36 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private balcony", "Mini fridge", "Breakfast available"],
+                "images": [
+                    "https://images.unsplash.com/photo-1594563703937-fdc640497dcd?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "302",
+                "name": "Premier Corner Balcony",
+                "room_type": room_types["Premier Balcony"],
+                "price_per_night": Decimal("88.00"),
+                "max_guests": 2,
+                "bed_type": "1 king bed",
+                "room_size": "38 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private balcony", "City view", "In-room safe"],
+                "images": [
+                    "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "306",
+                "name": "Heritage Twin Balcony",
+                "room_type": room_types["Heritage Twin"],
+                "price_per_night": Decimal("74.00"),
+                "max_guests": 2,
+                "bed_type": "2 single beds",
+                "room_size": "35 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private balcony", "Workspace", "Daily housekeeping"],
+                "images": [
+                    "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
                 ],
             },
             {
@@ -144,6 +241,48 @@ class Command(BaseCommand):
                 ],
             },
             {
+                "room_number": "401",
+                "name": "Family Courtyard Suite",
+                "room_type": room_types["Family Suite"],
+                "price_per_night": Decimal("112.00"),
+                "max_guests": 4,
+                "bed_type": "1 king bed and 2 single beds",
+                "room_size": "56 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private bathroom", "Bathtub", "Mini fridge", "Daily housekeeping"],
+                "images": [
+                    "https://images.unsplash.com/photo-1578991624414-276ef23a534f?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "403",
+                "name": "Family Connecting Suite",
+                "room_type": room_types["Family Suite"],
+                "price_per_night": Decimal("118.00"),
+                "max_guests": 5,
+                "bed_type": "1 king bed and 3 single beds",
+                "room_size": "62 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Private bathroom", "Smart TV", "Mini fridge", "Laundry service"],
+                "images": [
+                    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "404",
+                "name": "Family Residence Suite",
+                "room_type": room_types["Family Suite"],
+                "price_per_night": Decimal("128.00"),
+                "max_guests": 5,
+                "bed_type": "2 queen beds and sofa bed",
+                "room_size": "66 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Kitchenette", "Smart TV", "Mini fridge", "Laundry service"],
+                "images": [
+                    "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
                 "room_number": "501",
                 "name": "Executive Apartment",
                 "room_type": room_types["Executive Apartment"],
@@ -155,6 +294,62 @@ class Command(BaseCommand):
                 "images": [
                     "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
                     "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "502",
+                "name": "Executive Residence",
+                "room_type": room_types["Executive Apartment"],
+                "price_per_night": Decimal("148.00"),
+                "max_guests": 3,
+                "bed_type": "1 king bed and sofa bed",
+                "room_size": "74 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Workspace", "Kitchenette", "Laundry service", "Airport transfer"],
+                "images": [
+                    "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1560440021-33f9b867899d?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "503",
+                "name": "Executive Long-Stay Apartment",
+                "room_type": room_types["Executive Apartment"],
+                "price_per_night": Decimal("158.00"),
+                "max_guests": 4,
+                "bed_type": "1 king bed and 2 single beds",
+                "room_size": "82 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "Workspace", "Kitchenette", "Mini fridge", "Laundry service"],
+                "images": [
+                    "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "601",
+                "name": "Royal Palace Suite",
+                "room_type": room_types["Royal Suite"],
+                "price_per_night": Decimal("185.00"),
+                "max_guests": 3,
+                "bed_type": "1 king bed and lounge sofa",
+                "room_size": "92 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "City view", "Bathtub", "Private balcony", "Airport transfer"],
+                "images": [
+                    "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+                ],
+            },
+            {
+                "room_number": "602",
+                "name": "Royal Penthouse Suite",
+                "room_type": room_types["Royal Suite"],
+                "price_per_night": Decimal("220.00"),
+                "max_guests": 4,
+                "bed_type": "1 king bed and private lounge",
+                "room_size": "110 sqm",
+                "amenities": ["Free Wi-Fi", "Air conditioning", "City view", "Bathtub", "Private balcony", "Airport transfer"],
+                "images": [
+                    "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
                 ],
             },
         ]

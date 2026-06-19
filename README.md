@@ -16,10 +16,12 @@ Django hotel management and booking system for **Daun Penh Palace Boutique**, St
 ## Requirements
 
 - Python 3.12+
-- MySQL 8+ or MariaDB
+- MySQL 8.0.11+ or MariaDB 10.5+
 - pip
 
 ## MySQL Setup
+
+Current Django versions require MariaDB 10.5 or newer. Older XAMPP bundles such as MariaDB 10.4.x will not run this project on MySQL mode; upgrade XAMPP/MariaDB or use MySQL 8+.
 
 Create the database:
 

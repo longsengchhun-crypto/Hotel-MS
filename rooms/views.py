@@ -2,6 +2,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 from django.utils.dateparse import parse_date
 
 from bookings.models import Booking
@@ -20,9 +21,13 @@ def room_list(request):
     max_price = request.GET.get("max_price")
     amenity = request.GET.get("amenity")
     available = request.GET.get("available")
-    check_in = parse_date(request.GET.get("check_in") or "")
-    check_out = parse_date(request.GET.get("check_out") or "")
-    has_date_search = check_in and check_out and check_out > check_in
+    check_in_value = request.GET.get("check_in") or ""
+    check_out_value = request.GET.get("check_out") or ""
+    check_in = parse_date(check_in_value)
+    check_out = parse_date(check_out_value)
+    has_dates = bool(check_in_value or check_out_value)
+    date_error = _date_search_error(check_in, check_out) if has_dates else ""
+    has_date_search = check_in and check_out and not date_error
 
     if room_type:
         rooms = rooms.filter(room_type_id=room_type)
@@ -60,6 +65,7 @@ def room_list(request):
             "amenities": amenities,
             "filters": request.GET,
             "has_date_search": has_date_search,
+            "date_error": date_error,
         },
     )
 
@@ -91,3 +97,13 @@ def _safe_decimal(value):
         return Decimal(value) if value not in {"", None} else None
     except (InvalidOperation, TypeError, ValueError):
         return None
+
+
+def _date_search_error(check_in, check_out):
+    if not check_in or not check_out:
+        return "Please choose both arrival and departure dates."
+    if check_in < timezone.localdate():
+        return "Arrival date cannot be in the past."
+    if check_out <= check_in:
+        return "Departure date must be after arrival."
+    return ""
